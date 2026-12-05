@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sportquest-postgres
+    environment:
+      POSTGRES_USER: sportquest
+      POSTGRES_PASSWORD: sportquest
+      POSTGRES_DB: sportquest
+    ports:
+      - "5432:5432"
+    volumes:
+      - sportquest_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sportquest -d sportquest"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: sportquest-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  sportquest_pg_data:

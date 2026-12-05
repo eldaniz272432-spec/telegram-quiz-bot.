@@ -1,0 +1,1 @@
+"""Telegram bot client (aiogram 3) for MY PATH — SPORT QUEST."""
