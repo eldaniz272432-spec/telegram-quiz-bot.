@@ -89,3 +89,36 @@ class ParentReportRead(BaseModel):
     id: UUID
     child_id: UUID
     week_start: date
+
+class OnboardingRequest(BaseModel):
+    telegram_id: int
+    role: UserRole = UserRole.PARENT
+    timezone: str = "Asia/Almaty"
+    child: ChildProfileCreate
+
+
+class OnboardingResponse(BaseModel):
+    onboarding_completed: bool = True
+    user: UserRead
+    child_profile: ChildProfileRead
+
+class InviteAcceptRequest(BaseModel):
+    invite_code: str = Field(min_length=4, max_length=16)
+    telegram_id: int
+    timezone: str = "Asia/Almaty"
+
+class InviteAcceptResponse(BaseModel):
+    linked: bool = True
+    child_user: UserRead
+    child_profile: ChildProfileRead
+
+class MissionAttemptRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    child_id: UUID
+    mission_id: UUID
+    score_0_4: int
+    used_fallback: bool
+    self_initiated: bool
+    liked: bool | None = None
