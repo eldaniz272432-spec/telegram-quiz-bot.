@@ -1,4 +1,4 @@
-﻿# telegram-quiz-bot
+# telegram-quiz-bot
 
 Проект включает FastAPI backend, Telegram-бота и мини-приложение на Vite/TypeScript.
 
