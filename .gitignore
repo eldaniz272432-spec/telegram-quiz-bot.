@@ -12,3 +12,11 @@ venv/
 # Node / Vite
 node_modules/
 dist/
+
+# Local overrides & DB
+*.env.local
+.env.*.local
+*.sqlite3
+*.db
+*.log
+.pytest_cache/
